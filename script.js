@@ -228,9 +228,18 @@ sendBtn.addEventListener("click", () => {
 
 });
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+document.addEventListener("DOMContentLoaded", () => {
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if(!menuToggle || !navLinks){
+        console.log("Navbar elements not found");
+        return;
+    }
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
 });
