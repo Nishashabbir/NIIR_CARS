@@ -159,7 +159,7 @@ body{
 .car4{
     background-image: url(car3.png);
 }
-.car4{
+.car5{
     background-image: url(car4.png);
 }
 
@@ -416,19 +416,19 @@ body{
     font-weight: bold;
 }
 
-/* noir text animation here  */
+/* niir text animation here  */
 
-/* ===== NOIR TITLE ANIMATION ===== */
+/* ===== NIIR TITLE ANIMATION ===== */
 
 .hero-content h1{
     opacity: 0;
     transform: translateY(40px);
-    animation: noirReveal 2s ease forwards;
+    animation: niirReveal 2s ease forwards;
 }
 
 /* glow pulse effect */
 .hero-content h1::after{
-    content: "NOIR";
+    content: "NIIR";
     position: absolute;
     left: 50%;
     top: 0;
@@ -443,7 +443,7 @@ body{
 }
 
 /* main reveal animation */
-@keyframes noirReveal{
+@keyframes niirReveal{
     0%{
         opacity: 0;
         transform: translateY(40px) scale(0.95);
@@ -562,4 +562,150 @@ html{
     100%{
         transform: translateX(-50%);
     }
+}
+
+
+/* ===== REAL INFINITE SLIDER ===== */
+
+.vehicle-slider{
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+.vehicle-grid{
+    display: flex;
+    gap: 30px;
+    width: max-content;
+
+    animation: infiniteSlide 10s linear infinite;
+}
+
+/* PAUSE ON HOVER */
+.vehicle-slider:hover .vehicle-grid{
+    animation-play-state: paused;
+}
+
+/* CARD */
+.vehicle-card{
+    min-width: 320px;
+    flex-shrink: 0;
+}
+
+/* REAL CONTINUOUS MOVEMENT */
+@keyframes infiniteSlide{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-50%);
+    }
+}
+
+/* DRAG CURSOR */
+
+.vehicle-slider{
+    cursor: grab;
+    overflow-x: auto;
+
+    scrollbar-width: none;
+}
+
+.vehicle-slider::-webkit-scrollbar{
+    display: none;
+}
+
+.vehicle-slider.dragging{
+    cursor: grabbing;
+}
+
+/* ===== CONTACT SECTION ===== */
+
+.contact{
+    padding: 120px 80px;
+    background: #030303;
+    text-align: center;
+}
+
+.contact-subtext{
+    margin-top: 10px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+/* FORM */
+.contact-container{
+    max-width: 700px;
+    margin: 60px auto 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-container input,
+.contact-container textarea{
+    width: 100%;
+
+    padding: 18px;
+
+    background: #0b0b0b;
+
+    border: 1px solid #222;
+
+    color: white;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+/* TEXTAREA */
+.contact-container textarea{
+    height: 180px;
+    resize: none;
+}
+
+/* FOCUS EFFECT */
+.contact-container input:focus,
+.contact-container textarea:focus{
+    border-color: #666;
+}
+
+/* BUTTON */
+.contact-container button{
+    padding: 18px;
+
+    background: transparent;
+    border: 1px solid white;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.4s;
+}
+
+.contact-container button:hover{
+    background: white;
+    color: black;
+}
+
+/* FOOTER */
+
+.footer{
+    padding: 40px 20px;
+    text-align: center;
+    background: black;
+    border-top: 1px solid #111;
+}
+
+.footer h2{
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+}
+
+.footer p{
+    color: #666;
+    font-size: 0.9rem;
 }

@@ -145,3 +145,85 @@ function recommendCar(){
         `;
     });
 }
+
+/* DUPLICATE CARDS FOR TRUE INFINITE LOOP */
+
+const vehicleGrid = document.querySelector(".vehicle-grid");
+
+vehicleGrid.innerHTML += vehicleGrid.innerHTML;
+
+/* ===== DRAGGABLE SLIDER ===== */
+
+const slider = document.querySelector(".vehicle-slider");
+
+let isDragging = false;
+let startX;
+let scrollLeft;
+
+/* MOUSE DOWN */
+slider.addEventListener("mousedown", (e) => {
+    isDragging = true;
+
+    slider.classList.add("dragging");
+
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+});
+
+/* MOUSE LEAVE */
+slider.addEventListener("mouseleave", () => {
+    isDragging = false;
+    slider.classList.remove("dragging");
+});
+
+/* MOUSE UP */
+slider.addEventListener("mouseup", () => {
+    isDragging = false;
+    slider.classList.remove("dragging");
+});
+
+/* MOUSE MOVE */
+slider.addEventListener("mousemove", (e) => {
+
+    if(!isDragging) return;
+
+    e.preventDefault();
+
+    const x = e.pageX - slider.offsetLeft;
+
+    const walk = (x - startX) * 2;
+
+    slider.scrollLeft = scrollLeft - walk;
+});
+
+/* ===== CONTACT FORM ALERT ===== */
+
+const sendBtn = document.getElementById("sendBtn");
+
+sendBtn.addEventListener("click", () => {
+
+    const inputs = document.querySelectorAll(
+        ".contact-container input, .contact-container textarea"
+    );
+
+    let isEmpty = false;
+
+    inputs.forEach(input => {
+        if(input.value.trim() === ""){
+            isEmpty = true;
+        }
+    });
+
+    if(isEmpty){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    alert("Message submitted successfully.");
+
+    /* CLEAR FIELDS */
+    inputs.forEach(input => {
+        input.value = "";
+    });
+
+});
