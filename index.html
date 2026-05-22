@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIIR Motors</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">NIIR</div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#vehicles">Vehicles</a></li>
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#ai">AI Recommender</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero reveal " id="home">
+        <div class="hero-content">
+            <h1>NIIR</h1>
+            <p>Engineered for the shadows.</p>
+            <button id="exploreBtn">Explore Fleet</button>
+        </div>
+    </section>
+
+
+<!-- FEATURED VEHICLES SECTION -->
+<section class="vehicles reveal vehicles" id="vehicles">
+
+    <div class="section-title">
+        Featured Vehicles
+    </div>
+
+    <div class="vehicle-grid">
+
+        <!-- CAR 1 -->
+        <div class="vehicle-card">
+            <div class="car-img car1"></div>
+            <h2>NIIR GT-X</h2>
+            <p>Top Speed: 340 km/h</p>
+            <p>0–100: 2.8s</p>
+        </div>
+
+        <!-- CAR 2 -->
+        <div class="vehicle-card">
+            <div class="car-img car2"></div>
+            <h2>NIIR VANTA</h2>
+            <p>Top Speed: 380 km/h</p>
+            <p>0–100: 2.4s</p>
+        </div>
+
+        <!-- CAR 3 -->
+        <div class="vehicle-card">
+            <div class="car-img car3"></div>
+            <h2>NIIR SPECTRE</h2>
+            <p>Top Speed: 320 km/h</p>
+            <p>0–100: 3.1s</p>
+        </div>
+
+        <!-- CAR 4 -->
+        <div class="vehicle-card">
+            <div class="car-img car4"></div>
+            <h2>NIIR SPECTRE</h2>
+            <p>Top Speed: 310 km/h</p>
+            <p>0–100: 3.5s</p>
+        </div>
+
+        <!-- CAR 5 -->
+        <div class="vehicle-card">
+            <div class="car-img car5"></div>
+            <h2>NIIR SPECTRE</h2>
+            <p>Top Speed: 300 km/h</p>
+            <p>0–100: 4.1s</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PERFORMANCE SECTION -->
+<section class="performance reveal" id="performance">
+
+    <div class="section-title">
+        Performance Specs
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+            <h1 class="count" data-target="380">0</h1>
+            <p>Top Speed (km/h)</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="count" data-target="2.4">0</h1>
+            <p>0–100 km/h (sec)</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="count" data-target="1500">0</h1>
+            <p>Horsepower</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="count" data-target="900">0</h1>
+            <p>Torque (Nm)</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI RECOMMENDATION SECTION -->
+<section class="ai-recommend " id="ai">
+
+    <div class="section-title">
+        AI Car Recommender
+    </div>
+
+    <p class="ai-subtext">
+        Tell NIIR what you need. We’ll find your machine.
+    </p>
+
+    <div class="ai-box">
+
+        <input type="number" id="budget" placeholder="Budget (USD / PKR)">
+
+        <select id="type">
+            <option value="">Car Type</option>
+            <option value="sports">Sports</option>
+            <option value="luxury">Luxury</option>
+            <option value="suv">SUV</option>
+            <option value="electric">Electric</option>
+        </select>
+
+        <select id="usage">
+            <option value="">Usage</option>
+            <option value="city">City Driving</option>
+            <option value="highway">Highway</option>
+            <option value="mixed">Mixed</option>
+        </select>
+
+        <button onclick="recommendCar()">
+            Get Recommendation
+        </button>
+
+        <div class="result" id="result"></div>
+
+    </div>
+
+</section>
+
+    <script src="script.js"></script>
+</body>
+
+
+
+
+</html>
