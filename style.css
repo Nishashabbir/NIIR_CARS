@@ -61,7 +61,7 @@ body{
 
     background:
         linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
-        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920');
+       ;
 
     background-size: cover;
     background-position: center;
@@ -751,23 +751,46 @@ html{
     z-index: 3;
 }
 
-/* ===== CINEMATIC VIDEO MOTION ===== */
+/* ===== MOBILE NAV ===== */
 
-.hero-video{
-    animation: cinematicZoom 12s ease-in-out infinite alternate;
-    filter: brightness(0.75) contrast(1.1);
+.menu-toggle{
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
 }
 
-/* SLOW CINEMATIC MOVEMENT */
-@keyframes cinematicZoom{
+/* MOBILE */
+@media (max-width: 768px){
 
-    0%{
-        transform: translate(-50%, -50%) scale(1);
+    .navbar{
+        padding: 20px 30px;
     }
 
-    100%{
-        transform: translate(-50%, -50%) scale(1.08);
+    .menu-toggle{
+        display: block;
+        color: white;
+    }
+
+    .nav-links{
+        position: absolute;
+        top: 70px;
+        right: 0;
+
+        background: rgba(0,0,0,0.95);
+        backdrop-filter: blur(10px);
+
+        flex-direction: column;
+        width: 200px;
+
+        gap: 20px;
+
+        padding: 20px;
+
+        transform: translateX(100%);
+        transition: 0.4s ease;
+    }
+
+    .nav-links.active{
+        transform: translateX(0);
     }
 }
-
-
