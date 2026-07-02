@@ -14,200 +14,323 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="logo">NIIR</div>
- <div class="menu-toggle" id="menuToggle">
-        ☰
-    </div>
-        <ul class="nav-links">
+        <div class="menu-toggle" id="menuToggle">
+            ☰
+        </div>
+        <ul class="nav-links" id="navLinks">
             <li><a href="#home">Home</a></li>
             <li><a href="#vehicles">Vehicles</a></li>
             <li><a href="#performance">Performance</a></li>
             <li><a href="#ai">AI Recommender</a></li>
         </ul>
-        
     </nav>
 
     <!-- HERO -->
-    <section class="hero reveal " id="home">
-        <video autoplay muted loop playsinline class="hero-video">
-    <source src="hero.mp4" type="video/mp4">
-</video>
-        <div class="hero-content">
+    <section class="hero reveal" id="home">
+
+        <video muted loop playsinline preload="metadata" poster="modelimage.png" id="heroVideo" class="hero-video">
+            <source src="hero.mp4" type="video/mp4">
+        </video>
+
+        <!-- animated grid + scanline overlay for a "cooler" hero -->
+        <div class="hero-grid"></div>
+        <div class="hero-scanline"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-vignette"></div>
+
+        <div class="hero-content" id="heroContent">
+            <h6 class="hero-eyebrow">ENGINEERED INTELLIGENCE</h6> <br>
             <h1>NIIR</h1>
             <p>Engineered for the shadows.</p>
-            <button id="exploreBtn">Explore Fleet</button>
+            <button id="exploreBtn"><span>Explore Fleet</span></button>
         </div>
+
+        <!-- VIDEO CONTROLSs -->
+        <div class="hero-controls">
+            <button class="hero-ctrl-btn" id="soundBtn" aria-label="Toggle sound" aria-pressed="false">
+                <svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9v6h4l5 5V4L8 9H4z"/>
+                    <line x1="16" y1="9" x2="21" y2="14"/>
+                    <line x1="21" y1="9" x2="16" y2="14"/>
+                </svg>
+                <svg class="icon icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9v6h4l5 5V4L8 9H4z"/>
+                    <path d="M16 8.5a5 5 0 0 1 0 7"/>
+                    <path d="M18.5 6a9 9 0 0 1 0 12"/>
+                </svg>
+            </button>
+
+            <button class="hero-ctrl-btn hero-ctrl-play" id="playBtn" aria-label="Play video" aria-pressed="false">
+                <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 5h4v14H7zM13 5h4v14h-4z"/>
+                </svg>
+            </button>
+        </div>
+
+
     </section>
 
 
-<!-- FEATURED VEHICLES SECTION -->
-<section class="vehicles reveal vehicles" id="vehicles">
+    <!-- FEATURED VEHICLES SECTION -->
+    <section class="vehicles reveal" id="vehicles">
 
-    <div class="section-title">
-        Featured Vehicles
-    </div>
+        <div class="section-title">Featured Vehicles</div>
+        <p class="section-subtitle">Click a card to inspect the machine.</p>
 
-<div class="vehicle-slider">
-    <div class="vehicle-grid">
+        <div class="vehicle-slider" id="vehicleSlider">
+            <div class="vehicle-grid" id="vehicleGrid">
 
-        <!-- CAR 1 -->
-        <div class="vehicle-card">
-            <div class="car-img car1"></div>
-            <h2>NIIR GT-X</h2>
-            <p>Top Speed: 340 km/h</p>
-            <p>0–100: 2.8s</p>
+                <!-- CAR 1 -->
+                <div class="vehicle-card" data-index="0">
+                    <div class="car-img car1"></div>
+                    <div class="vehicle-info">
+                        <h2>NIIR GT-X</h2>
+                        <p>Top Speed: 340 km/h</p>
+                        <p>0–100: 2.8s</p>
+                        <button class="details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <!-- CAR 2 -->
+                <div class="vehicle-card" data-index="1">
+                    <div class="car-img car2"></div>
+                    <div class="vehicle-info">
+                        <h2>NIIR VANTA</h2>
+                        <p>Top Speed: 380 km/h</p>
+                        <p>0–100: 2.4s</p>
+                        <button class="details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <!-- CAR 3 -->
+                <div class="vehicle-card" data-index="2">
+                    <div class="car-img car3"></div>
+                    <div class="vehicle-info">
+                        <h2>NIIR SPECTRE</h2>
+                        <p>Top Speed: 320 km/h</p>
+                        <p>0–100: 3.1s</p>
+                        <button class="details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <!-- CAR 4 -->
+                <div class="vehicle-card" data-index="3">
+                    <div class="car-img car4"></div>
+                    <div class="vehicle-info">
+                        <h2>NIIR ECLIPSE</h2>
+                        <p>Top Speed: 310 km/h</p>
+                        <p>0–100: 3.5s</p>
+                        <button class="details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <!-- CAR 5 -->
+                <div class="vehicle-card" data-index="4">
+                    <div class="car-img car5"></div>
+                    <div class="vehicle-info">
+                        <h2>NIIR URBAN-X</h2>
+                        <p>Top Speed: 300 km/h</p>
+                        <p>0–100: 4.1s</p>
+                        <button class="details-btn">View Details</button>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-        <!-- CAR 2 -->
-        <div class="vehicle-card">
-            <div class="car-img car2"></div>
-            <h2>NIIR VANTA</h2>
-            <p>Top Speed: 380 km/h</p>
-            <p>0–100: 2.4s</p>
-        </div>
+    </section>
 
-        <!-- CAR 3 -->
-        <div class="vehicle-card">
-            <div class="car-img car3"></div>
-            <h2>NIIR SPECTRE</h2>
-            <p>Top Speed: 320 km/h</p>
-            <p>0–100: 3.1s</p>
-        </div>
 
-        <!-- CAR 4 -->
-        <div class="vehicle-card">
-            <div class="car-img car4"></div>
-            <h2>NIIR SPECTRE</h2>
-            <p>Top Speed: 310 km/h</p>
-            <p>0–100: 3.5s</p>
-        </div>
+    <!-- VEHICLE DETAIL MODAL -->
+    <div class="vehicle-modal" id="vehicleModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
 
-        <!-- CAR 5 -->
-        <div class="vehicle-card">
-            <div class="car-img car5"></div>
-            <h2>NIIR SPECTRE</h2>
-            <p>Top Speed: 300 km/h</p>
-            <p>0–100: 4.1s</p>
-        </div>
+            <div class="modal-visual" id="modalVisual"></div>
 
-    </div>
+            <div class="modal-info">
+                <span class="modal-tag" id="modalTag">SPORTS</span>
+                <h2 id="modalName">NIIR GT-X</h2>
+                <p class="modal-desc" id="modalDesc"></p>
+
+                <div class="modal-specs" id="modalSpecs"></div>
+
+                <div class="modal-footer">
+                    <div class="modal-price">
+                        <span>Starting at</span>
+                        <strong id="modalPrice">$120,000</strong>
+                    </div>
+                    <button class="modal-cta">Book a Test Drive</button>
+                </div>
+            </div>
+        </div>
     </div>
 
-</section>
 
+    <!-- PERFORMANCE SECTION -->
+    <section class="performance reveal" id="performance">
 
-<!-- PERFORMANCE SECTION -->
-<section class="performance reveal" id="performance">
+        <div class="section-title">Performance Specs</div>
 
-    <div class="section-title">
-        Performance Specs
-    </div>
+        <div class="stats-grid">
+            <div class="stat-box" data-delay="0">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 11-14h-7l0-6z" stroke-linejoin="round"/></svg>
+                </div>
+                <h1 class="count" data-target="380">0</h1>
+                <p>Top Speed (km/h)</p>
+                <div class="stat-bar"><span></span></div>
+            </div>
 
-    <div class="stats-grid">
+            <div class="stat-box" data-delay="150">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h1 class="count" data-target="2.4">0</h1>
+                <p>0–100 km/h (sec)</p>
+                <div class="stat-bar"><span></span></div>
+            </div>
 
-        <div class="stat-box">
-            <h1 class="count" data-target="380">0</h1>
-            <p>Top Speed (km/h)</p>
+            <div class="stat-box" data-delay="300">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15c1-4 3-7 8-7s7 3 8 7" stroke-linecap="round"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6" stroke-linecap="round"/></svg>
+                </div>
+                <h1 class="count" data-target="1500">0</h1>
+                <p>Horsepower</p>
+                <div class="stat-bar"><span></span></div>
+            </div>
+
+            <div class="stat-box" data-delay="450">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/><path d="M12 3v4M18.5 6.5l-2.8 2.8" stroke-linecap="round"/></svg>
+                </div>
+                <h1 class="count" data-target="900">0</h1>
+                <p>Torque (Nm)</p>
+                <div class="stat-bar"><span></span></div>
+            </div>
         </div>
 
-        <div class="stat-box">
-            <h1 class="count" data-target="2.4">0</h1>
-            <p>0–100 km/h (sec)</p>
+    </section>
+
+
+    <!-- AI RECOMMENDATION SECTION -->
+    <section class="ai-recommend" id="ai">
+
+        <div class="section-title">AI Car Recommender</div>
+
+        <p class="ai-subtext">Tell NIIR what you need. We'll find your machine.</p>
+
+        <div class="ai-box">
+            <input type="number" id="budget" placeholder="Budget (USD / PKR)">
+
+            <select id="type">
+                <option value="">Car Type</option>
+                <option value="sports">Sports</option>
+                <option value="luxury">Luxury</option>
+                <option value="suv">SUV</option>
+                <option value="electric">Electric</option>
+            </select>
+
+            <select id="usage">
+                <option value="">Usage</option>
+                <option value="city">City Driving</option>
+                <option value="highway">Highway</option>
+                <option value="mixed">Mixed</option>
+            </select>
+
+            <button onclick="recommendCar()">Get Recommendation</button>
+
+            <div class="result" id="result"></div>
         </div>
 
-        <div class="stat-box">
-            <h1 class="count" data-target="1500">0</h1>
-            <p>Horsepower</p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">Contact NIIR</div>
+
+        <p class="contact-subtext">Connect with the future of intelligent automotive experiences.</p>
+
+        <div class="contact-container">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea placeholder="Your Message"></textarea>
+            <button id="sendBtn">Send Message</button>
         </div>
 
-        <div class="stat-box">
-            <h1 class="count" data-target="900">0</h1>
-            <p>Torque (Nm)</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <div class="footer-col footer-brand">
+                <div class="footer-logo">NIIR</div>
+                <p>Engineered for the shadows. NIIR builds AI-assisted performance vehicles for the road ahead — sports, electric, and everything in between.</p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                    </a>
+                    <a href="#" aria-label="X / Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M20 4 4 20" stroke-linecap="round"/></svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 10l4 2-4 2z" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7.5v.01M12 16v-4c0-1.3 1-2 2.2-2 1.2 0 1.8.9 1.8 2.2V16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#vehicles">Vehicles</a></li>
+                    <li><a href="#performance">Performance</a></li>
+                    <li><a href="#ai">AI Recommender</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About NIIR</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <ul class="footer-contact">
+                    <li>hello@niirmotors.com</li>
+                    <li>+92 123321</li>
+                    <li>BWP,Pakistan</li>
+                </ul>
+            </div>
+
         </div>
 
-    </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> NIIR Motors. All rights reserved.</p>
+            <p class="credit">Developed by Nisha Shabbir</p>
+        </div>
 
-</section>
-
-
-<!-- AI RECOMMENDATION SECTION -->
-<section class="ai-recommend " id="ai">
-
-    <div class="section-title">
-        AI Car Recommender
-    </div>
-
-    <p class="ai-subtext">
-        Tell NIIR what you need. We’ll find your machine.
-    </p>
-
-    <div class="ai-box">
-
-        <input type="number" id="budget" placeholder="Budget (USD / PKR)">
-
-        <select id="type">
-            <option value="">Car Type</option>
-            <option value="sports">Sports</option>
-            <option value="luxury">Luxury</option>
-            <option value="suv">SUV</option>
-            <option value="electric">Electric</option>
-        </select>
-
-        <select id="usage">
-            <option value="">Usage</option>
-            <option value="city">City Driving</option>
-            <option value="highway">Highway</option>
-            <option value="mixed">Mixed</option>
-        </select>
-
-        <button onclick="recommendCar()">
-            Get Recommendation
-        </button>
-
-        <div class="result" id="result"></div>
-
-    </div>
-
-</section>
-
-<!-- CONTACT SECTION -->
- 
-<section class="contact" id="contact">
-
-    <div class="section-title">
-        Contact NIIR
-    </div>
-
-    <p class="contact-subtext">
-        Connect with the future of intelligent automotive experiences.
-    </p>
-
-    <div class="contact-container">
-
-        <input type="text" placeholder="Your Name">
-
-        <input type="email" placeholder="Your Email">
-
-        <textarea placeholder="Your Message"></textarea>
-
-        <button id="sendBtn">
-            Send Message
-        </button>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-    <h2>NIIR</h2>
-    <p>AI-Powered Automotive Intelligence</p>
-</footer>
-<p>developed by: Nisha Shabbir</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
-
-
-
 
 </html>
